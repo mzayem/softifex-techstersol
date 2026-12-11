@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-PK" data-region-patched>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +11,10 @@
       name="keywords"
       content="pharmaceutical ERP, pharma distribution software, inventory management, batch and expiry, mobile order booking, Pakistan, Techstersol, Softifex"
     />
+    <link rel="canonical" href="https://softifex.techstersol.com/" />
+    <link rel="alternate" hreflang="en-pk" href="https://softifex.techstersol.com/" />
+    <link rel="alternate" hreflang="en-gb" href="https://softifex.techstersol.com/uk/" />
+    <link rel="alternate" hreflang="x-default" href="https://softifex.techstersol.com/" />
     <title>Softifex | Pharma Distribution Software with Mobile App</title>
     <meta
       property="og:title"
@@ -24,6 +28,25 @@
       property="og:image"
       content="assets/images/screens/overview-dark.png"
     />
+    <script>
+      (function () {
+        try {
+          if (/(^|; )sfx_region=/.test(document.cookie)) return;
+          if (sessionStorage.getItem("sfx_geo")) return;
+          sessionStorage.setItem("sfx_geo", "1");
+          var c = new AbortController();
+          setTimeout(function () { c.abort(); }, 2500);
+          fetch("https://get.geojs.io/v1/ip/country.json", { signal: c.signal })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d && d.country === "GB") {
+                location.replace("uk/" + location.search + location.hash);
+              }
+            })
+            .catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,7 +57,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v5" />
+    <link rel="stylesheet" href="assets/css/site.css?v6" />
     <link rel="icon" type="image/png" href="assets/images/icon.png" />
   </head>
   <body>
@@ -93,7 +116,7 @@
               ><i class="fas fa-file-arrow-down"></i> Download brochure</a
             >
             <a
-              href="https://wa.me/923066940981?text=Hi%20Zayem%2C%20I%27m%20interested%20in%20Softifex%20ERP%20demo"
+              href="https://wa.me/923066940981?text=Hi%20Techstersol%2C%20I%27m%20interested%20in%20Softifex%20ERP%20demo"
               target="_blank"
               rel="noopener"
               class="btn btn-w"
@@ -833,17 +856,17 @@
         <div class="contact">
           <div class="rv">
             <div class="dev">
-              <div class="av">MZ</div>
+              <div class="av">T</div>
               <div>
-                <b style="font-size: 1.25rem">Muhammad Zayem</b>
+                <b style="font-size: 1.25rem">Techstersol Ltd</b>
                 <div style="color: var(--muted)">
-                  Developer, Techstersol Ltd
+                  Makers of Softifex
                 </div>
               </div>
             </div>
             <a
               class="ci wa"
-              href="https://wa.me/923066940981?text=Hi%20Zayem%2C%20I%27m%20interested%20in%20Softifex%20ERP%20demo"
+              href="https://wa.me/923066940981?text=Hi%20Techstersol%2C%20I%27m%20interested%20in%20Softifex%20ERP%20demo"
               target="_blank"
               rel="noopener"
               ><i class="fab fa-whatsapp"></i>
@@ -1012,7 +1035,7 @@
             <ul>
               <li>
                 <a
-                  href="https://wa.me/923066940981?text=Hi%20Zayem%2C%20I%27m%20interested%20in%20Softifex%20ERP%20demo"
+                  href="https://wa.me/923066940981?text=Hi%20Techstersol%2C%20I%27m%20interested%20in%20Softifex%20ERP%20demo"
                   target="_blank"
                   rel="noopener"
                   >WhatsApp</a
@@ -1036,20 +1059,20 @@
         </div>
         <div class="copy">
           <span>&copy; 2026 Softifex. Product of Techstersol Ltd.</span
-          ><span>Developed by Muhammad Zayem</span>
+          ><span class="regsw">Region: <b>Pakistan</b> | <a href="uk/" data-region="uk">United Kingdom</a></span>
         </div>
       </div>
     </footer>
 
     <a
       class="wafab"
-      href="https://wa.me/923066940981?text=Hi%20Zayem%2C%20I%27m%20interested%20in%20Softifex%20ERP%20demo"
+      href="https://wa.me/923066940981?text=Hi%20Techstersol%2C%20I%27m%20interested%20in%20Softifex%20ERP%20demo"
       target="_blank"
       rel="noopener"
       aria-label="Chat on WhatsApp"
       ><i class="fab fa-whatsapp"></i
     ></a>
 
-    <script src="assets/js/site.js?v3"></script>
+    <script src="assets/js/site.js?v4"></script>
   </body>
 </html>

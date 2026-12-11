@@ -153,3 +153,9 @@
     history.replaceState(null, "", location.pathname + "#demo");
   }
 })();
+
+// remember the region a visitor picks in the footer, so the automatic UK redirect never overrides it
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-region]');
+  if (a) document.cookie = 'sfx_region=' + a.getAttribute('data-region') + ';path=/;max-age=31536000;SameSite=Lax';
+});

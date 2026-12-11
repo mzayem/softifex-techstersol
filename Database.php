@@ -22,6 +22,10 @@ $honeypot = $_POST['website'] ?? '';
 $timestamp = date("d M Y, h:i A");
 $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown';
+$region = (($_POST['region'] ?? '') === 'uk') ? 'uk' : 'pk';
+$backUrl = 'https://softifex.techstersol.com/' . ($region === 'uk' ? 'uk/' : '');
+$contactPhone = $region === 'uk' ? '+44 7875 937400' : '+92 306 6940981';
+$contactWa = $region === 'uk' ? '447875937400' : '923066940981';
 
 // Validation
 if (
@@ -31,12 +35,15 @@ if (
     empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL) ||
     empty($message) || strlen($message) < 5
 ) {
-    header("Location: https://softifex.techstersol.com/?error=1");
+    header("Location: " . $backUrl . "?error=1");
     exit;
 }
 
 // The phone number is optional; add it to the message so it reaches the email and the saved record
 $phone = trim($_POST['phone'] ?? '');
+if ($region === 'uk') {
+    $message .= "\n\nRegion: UK site";
+}
 if ($phone !== '') {
     $message .= "\n\nPhone: " . substr($phone, 0, 40);
 }
@@ -284,15 +291,15 @@ if ($stmt->execute()) {
         </div>
 
         <div style="margin-bottom:8px;">
-        📞 +92 306 6940981
+        📞 ' . $contactPhone . '
         </div>
 
         <div style="margin-bottom:8px;">
-        ✉ zayem@techstersol.com
+        ✉ support@techstersol.com
         </div>
 
         <div style="margin-bottom:15px;">
-        <a href="https://wa.me/923066940981?text=Hi%20Zayem%2C%20I%27m%20interested%20in%20Softifex%20ERP!" style="color:#0a3d8f;">
+        <a href="https://wa.me/' . $contactWa . '?text=Hi%20Techstersol%2C%20I%27m%20interested%20in%20Softifex%20ERP!" style="color:#0a3d8f;">
         WhatsApp Chat Available
         </a>
         </div>
@@ -303,8 +310,6 @@ if ($stmt->execute()) {
 
         <div style="margin-top:10px;">
         Powered by <strong>Techstersol</strong>
-        &nbsp;|&nbsp;
-        Developed by <strong>Muhammad Zayem</strong>
         </div>
 
         </td>
@@ -321,16 +326,16 @@ if ($stmt->execute()) {
 
         $customerMail->send();
 
-        header("Location: https://softifex.techstersol.com/?success=1");
+        header("Location: " . $backUrl . "?success=1");
         exit;
 
     } catch (Exception $e) {
 
-        header("Location: https://softifex.techstersol.com/?error=1");
+        header("Location: " . $backUrl . "?error=1");
     }
 
 } else {
-        header("Location: https://softifex.techstersol.com/?error=1");
+        header("Location: " . $backUrl . "?error=1");
 }
 
 $stmt->close();

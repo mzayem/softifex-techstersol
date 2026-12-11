@@ -1406,3 +1406,7 @@ footer p {
     transform: none;
   }
 }
+
+/* region switch in the footer */
+.regsw a{text-decoration:underline;text-underline-offset:3px}
+.regsw b{color:var(--text)}
